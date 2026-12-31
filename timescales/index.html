@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- © 2026 Seung-Rae Kim (Hallym University). All rights reserved. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow"><meta name="theme-color" content="#f4f5f0">
+  <meta name="description" content="Fast policy, medium estimation, and a slow constitution: the timescales, equations, assumptions, and limits of the AInomics example model.">
+  <meta name="author" content="Seung-Rae Kim (Hallym University)">
+  <title>Timescales and assumptions | AInomics Lab</title>
+  <link rel="canonical" href="https://ainomicslab.com/timescales/">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="wordmark" href="../" aria-label="AInomics home"><span class="brand-name"><span class="ai">AI</span>nomics</span><span class="wordmark-divider"></span><span class="lab-word">The Economics of Choice in the Age of AI—Governing Superintelligence, Taxing AI Capital, and Sharing the Value of Data</span></a>
+  <nav aria-label="Main navigation"><a href="../">Research</a><a href="../papers/">Working Papers</a><a href="../simulator/">Example simulator</a><a href="../closed-loop/">Closed-loop model</a><a href="../timescales/" class="nav-active" aria-current="page">Timescales &amp; assumptions</a></nav>
+  <span class="private-badge"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c-4 4-4 10 0 14M10 3c4 4 4 10 0 14"/></svg>Public</span>
+</header>
+<main id="main">
+<section class="method-section page-section">
+  <div class="section-header"><div><div class="eyebrow">THREE TIMESCALES</div><h1 class="page-title">Respond quickly. Agree carefully.</h1><p>Flexible policy. Careful estimation. A stable constitution.</p></div><button class="secondary-button" data-help="equations">Equations & coefficients <span>↗</span></button></div>
+  <div class="scenario-bar"><div><span class="overline">YOUR SCENARIO</span><p id="scenario-note"></p></div><a class="secondary-button" href="../simulator/">Change the scenario</a></div>
+  <div class="time-scrubber"><button id="play" class="icon-button play-button" aria-label="Play timeline"><svg viewBox="0 0 20 20"><path d="m7 4 9 6-9 6Z"/></svg></button><div class="scrubber-label"><span>Selected quarter</span><strong id="quarter-label">Q9 <small>Year 3</small></strong></div><input id="quarter" type="range" min="0" max="39" step="1" value="8" aria-label="Quarter to inspect"><span class="horizon-label">Q40</span></div>
+  <div class="timescale-grid">
+    <article class="timescale-card fast"><div class="timescale-header"><span class="timescale-icon">↗</span><span class="timescale-frequency">EVERY QUARTER</span></div><h3>Fast policy</h3><div class="timescale-subtitle">Policy decisions · every quarter</div><p>Compute monetary and fiscal policy uₜ in response to the current state xₜ. Objective weights wₜ remain fixed until the next annual update.</p><div class="timescale-formula">uₜ = −K(wₜ)xₜ</div><div class="time-ticks" id="fast-ticks" aria-label="Quarterly policy actions"></div><span class="timescale-status" id="fast-status"></span></article>
+    <article class="timescale-card medium"><div class="timescale-header"><span class="timescale-icon">◎</span><span class="timescale-frequency">EVERY YEAR</span></div><h3>Medium estimation</h3><div class="timescale-subtitle">Preference estimation · every 4 quarters</div><p>Predict each quarter and assimilate observations yₜ in Q1, Q5, Q9… Map the annual estimate ẑₜ through the constitutional rule to update wₜ.</p><div class="timescale-formula">yₜ → ẑₜ → wₜ = f(ẑₜ ; θ)</div><div class="time-ticks" id="medium-ticks" aria-label="Annual observation assimilation"></div><span class="timescale-status" id="medium-status"></span></article>
+    <article class="timescale-card slow"><div class="timescale-header"><span class="timescale-icon">◇</span><span class="timescale-frequency">EVERY 4 YEARS</span></div><h3>Slow constitution</h3><div class="timescale-subtitle">Constitutional agreement · every 16 quarters</div><p>Hold constitutional parameters θ—base priorities and feedback sensitivity—fixed. Reviews do not trigger automatic revisions; a Q17 change is an experiment chosen in advance by the user.</p><div class="timescale-formula">Fixed θ ≠ fixed wₜ</div><div class="time-ticks" id="slow-ticks" aria-label="Long-term constitutional reviews"></div><span class="timescale-status" id="slow-status"></span></article>
+  </div>
+  <div class="method-bottom"><div class="stability-note"><span class="status-dot"></span><div><h3>Stability takes more than one number.</h3><p>ρ(A − BK) &lt; 1 diagnoses state control with fixed weights. Stability of the full system, including changing weights and preference feedback, requires further analysis.</p></div><button class="text-button" data-help="stability">View conditions <span>↗</span></button></div><div class="assumptions-links"><button data-help="assumptions">Key assumptions & limitations ↗</button><button data-help="loss">How comparison loss is defined ↗</button><button data-help="sources">Methodology references ↗</button></div></div>
+</section>
+<nav class="pager" aria-label="Continue"><a href="../closed-loop/">← Closed-loop model</a><a href="../papers/">Working Papers →</a></nav>
+</main>
+<footer>
+  <p class="footer-resources">For more details about AInomics, visit the <a href="https://youtube.com/playlist?list=PLbddSWgj8cf0&amp;si=EwoyZJx2vTsOFJoI" target="_blank" rel="noopener noreferrer">AInomics YouTube playlist</a>.</p>
+  <a class="wordmark" href="../"><span class="ai">AI</span>nomics</a><div class="copyright-block" aria-label="AInomics Lab copyright"><span>© 2026 Seung-Rae Kim (Hallym University). All rights reserved.</span><span>AInomics Lab</span></div><span>AInomics research · foundational simulator example</span>
+</footer>
+<dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-header"><span class="overline">MODEL NOTES</span><button id="close-help" class="icon-button" aria-label="Close help">×</button></div><h2 id="help-title"></h2><div id="help-content"></div><button id="close-help-bottom" class="secondary-button">Back to exploring</button></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="noscript">Enable JavaScript to explore this simulator.</p></noscript>
+<script src="../assets/model.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

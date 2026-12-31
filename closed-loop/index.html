@@ -1,0 +1,76 @@
+<!doctype html>
+<!-- © 2026 Seung-Rae Kim (Hallym University). All rights reserved. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow"><meta name="theme-color" content="#f4f5f0">
+  <meta name="description" content="The AInomics closed loop: economic state, latent preferences, observations, AI estimates, objective weights, and policy choices.">
+  <meta name="author" content="Seung-Rae Kim (Hallym University)">
+  <title>Closed-loop model | AInomics Lab</title>
+  <link rel="canonical" href="https://ainomicslab.com/closed-loop/">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="wordmark" href="../" aria-label="AInomics home"><span class="brand-name"><span class="ai">AI</span>nomics</span><span class="wordmark-divider"></span><span class="lab-word">The Economics of Choice in the Age of AI—Governing Superintelligence, Taxing AI Capital, and Sharing the Value of Data</span></a>
+  <nav aria-label="Main navigation"><a href="../">Research</a><a href="../papers/">Working Papers</a><a href="../simulator/">Example simulator</a><a href="../closed-loop/" class="nav-active" aria-current="page">Closed-loop model</a><a href="../timescales/">Timescales &amp; assumptions</a></nav>
+  <span class="private-badge"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c-4 4-4 10 0 14M10 3c4 4 4 10 0 14"/></svg>Public</span>
+</header>
+<main id="main">
+<section class="loop-section page-section">
+  <div class="section-header"><div><div class="eyebrow">THE CLOSED LOOP</div><h1 class="page-title">Five variables. One connected choice.</h1><p>Select a node to inspect its values for the chosen quarter and its connection to the next step.</p></div><span class="quarter-tag" id="loop-quarter">Q9 · Your scenario</span></div>
+  <div class="scenario-bar"><div><span class="overline">YOUR SCENARIO</span><p id="scenario-note"></p></div><a class="secondary-button" href="../simulator/">Change the scenario</a></div>
+  <div class="time-scrubber"><button id="play" class="icon-button play-button" aria-label="Play timeline"><svg viewBox="0 0 20 20"><path d="m7 4 9 6-9 6Z"/></svg></button><div class="scrubber-label"><span>Selected quarter</span><strong id="quarter-label">Q9 <small>Year 3</small></strong></div><input id="quarter" type="range" min="0" max="39" step="1" value="8" aria-label="Quarter to inspect"><span class="horizon-label">Q40</span></div>
+  <div class="loop-layout">
+    <div class="loop-canvas">
+      <svg class="loop-lines" viewBox="0 0 800 330" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#739186"/></marker></defs><g fill="none" stroke="#739186" stroke-width="1.5" marker-end="url(#arrow)"><path d="M220 75H291"/><path d="M507 75H578"/><path d="M682 129V208"/><path d="M578 256H507"/><path d="M291 256H220"/><path d="M118 208V129"/><path d="M148 129V205" stroke-dasharray="4 5"/></g><g fill="#8eaaa0" font-family="sans-serif" font-size="12" text-anchor="middle"><text x="255" y="44">Γ<tspan x="255" dy="15">feedback</tspan></text><text x="542" y="44">H<tspan x="542" dy="15">observe</tspan></text><text x="724" y="173">Kalman</text><text x="542" y="286">f(· ; θ)</text><text x="255" y="286">DARE</text><text x="69" y="173">B · act</text><text x="178" y="174">xₜ input</text></g></svg>
+      <button class="loop-node active" data-node="x"><span class="node-agent">SYSTEM</span><span class="node-symbol">x<sub>t</sub></span><strong>Economic & social state</strong><small>Inflation · output · distribution</small></button>
+      <button class="loop-node" data-node="z"><span class="node-agent">HUMAN</span><span class="node-symbol">z<sub>t</sub></span><strong>Latent preferences</strong><small>Priorities respond to the state</small></button>
+      <button class="loop-node" data-node="y"><span class="node-agent">OBSERVATION</span><span class="node-symbol">y<sub>t</sub></span><strong>Observed signals</strong><small>Preferences + measurement noise</small></button>
+      <button class="loop-node" data-node="u"><span class="node-agent">POLICYMAKER</span><span class="node-symbol">u<sub>t</sub></span><strong>Policy choices</strong><small>Monetary · fiscal response</small></button>
+      <button class="loop-node" data-node="w"><span class="node-agent">CONSTITUTION</span><span class="node-symbol">w<sub>t</sub></span><strong>Objective weights</strong><small>Mapped by constitutional rules</small></button>
+      <button class="loop-node" data-node="estimate"><span class="node-agent">AI ESTIMATION</span><span class="node-symbol">ẑ<sub>t</sub></span><strong>Estimated preferences</strong><small>Updated with annual observations</small></button>
+      <div class="loop-center-label">HUMAN ↔ AI ↔ POLICYMAKER</div>
+    </div>
+    <div class="node-detail" aria-live="polite"><div class="node-detail-heading"><span class="overline" id="node-agent">SYSTEM STATE</span><span id="node-quarter">Q9</span></div><h3 id="node-title">xₜ · Economic & social state</h3><div class="equation" id="node-equation">xₜ₊₁ = Axₜ + Buₜ + Cεₜ</div><p id="node-description"></p><div id="node-values" class="node-values"></div><div class="node-next" id="node-next"></div></div>
+  </div>
+  <div class="research-figure-context"><h3>Illustrations from the wider research agenda</h3><p>The architecture and research figures below describe broader methods and modeling examples. They are static illustrations, not outputs generated by the introductory simulator. ABM, PMCMC, electoral dynamics, and detailed behavioral states are not implemented in that simulator.</p></div>
+  <figure class="architecture-figure" aria-label="AInomics behavioral policy architecture">
+    <a class="architecture-image-link" href="../assets/images/ainomics-behavioral-policy-architecture.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size AInomics architecture diagram in a new tab">
+      <img src="../assets/images/ainomics-behavioral-policy-architecture-display.webp" width="2752" height="1509" loading="lazy" decoding="async" alt="AInomics: Next-Gen Behavioral Policy Architecture. Five connected stages: ECAPS captures beliefs, affect, preferences, and social context; ABM simulates heterogeneous agent interactions; social choice maps measured social preferences into policy weights; stochastic control computes optimal interventions; outcomes and AI interactions feed back into human behavior states.">
+    </a>
+    <figcaption><span>Conceptual framework · Human behavior, social choice, and adaptive policy</span><a href="../assets/images/ainomics-behavioral-policy-architecture.png" target="_blank" rel="noopener noreferrer" aria-label="View the full-size architecture image in a new tab">View full-size image</a></figcaption>
+  </figure>
+  <figure class="architecture-figure research-figure" aria-label="ECAPS Bayesian parameter recovery">
+    <a class="architecture-image-link" href="../assets/images/ainomics-ecaps-bayesian-parameter-recovery.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size Bayesian parameter recovery figure in a new tab">
+      <img src="../assets/images/ainomics-ecaps-bayesian-parameter-recovery.jpg" width="1536" height="1096" loading="lazy" decoding="async" alt="AInomics ECAPS Bayesian Parameter Recovery Test using PMCMC and a particle filter. Three panels compare posterior distributions, true parameter values, and estimated means for diagnostic overreaction bias, network peer influence, and observation noise. A fourth panel compares the hidden ECAPS state, noisy survey observations, and a normalized macro shock over time.">
+    </a>
+    <figcaption><span>ECAPS Bayesian Parameter Recovery · PMCMC / Particle Filter</span><a href="../assets/images/ainomics-ecaps-bayesian-parameter-recovery.jpg" target="_blank" rel="noopener noreferrer" aria-label="View the full-size Bayesian parameter recovery figure in a new tab">View full-size image</a></figcaption>
+  </figure>
+  <figure class="architecture-figure research-figure" aria-label="Macroeconomic shocks and electoral policy dynamics">
+    <a class="architecture-image-link" href="../assets/images/ainomics-electoral-policy-dynamics.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size electoral policy dynamics figure in a new tab">
+      <img src="../assets/images/ainomics-electoral-policy-dynamics.jpg" width="1536" height="1083" loading="lazy" decoding="async" alt="Four panels show macroeconomic gaps and public fear during a stagflation shock; electoral cycles and winning party alignment; endogenous shifts in inflation, growth, inequality, and responsiveness weights; and vote shares for center-left, center-right, and populist parties across election cycles.">
+    </a>
+    <figcaption><span>Macroeconomic Shocks, Electoral Cycles, and Policy Weights</span><a href="../assets/images/ainomics-electoral-policy-dynamics.jpg" target="_blank" rel="noopener noreferrer" aria-label="View the full-size electoral policy dynamics figure in a new tab">View full-size image</a></figcaption>
+  </figure>
+  <figure class="architecture-figure research-figure" aria-label="ABM ECAPS Kalman LQR closed-loop dynamics">
+    <a class="architecture-image-link" href="../assets/images/ainomics-abm-ecaps-kalman-lqr-dynamics.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size closed-loop dynamics figure in a new tab">
+      <img src="../assets/images/ainomics-abm-ecaps-kalman-lqr-dynamics.jpg" width="1536" height="1021" loading="lazy" decoding="async" alt="AInomics Complete ABM–ECAPS–Kalman–LQR Closed-Loop Dynamics. Four panels show macroeconomic inflation, output, and inequality gaps; optimal monetary and fiscal control signals; raw and Kalman-filtered MSPI preference weights; and micro-ECAPS fear, cognitive capacity, and preference polarization over time, with the exogenous shock period highlighted.">
+    </a>
+    <figcaption><span>ABM–ECAPS–Kalman–LQR Closed-Loop Dynamics</span><a href="../assets/images/ainomics-abm-ecaps-kalman-lqr-dynamics.jpg" target="_blank" rel="noopener noreferrer" aria-label="View the full-size closed-loop dynamics figure in a new tab">View full-size image</a></figcaption>
+  </figure>
+</section>
+<nav class="pager" aria-label="Continue"><a href="../simulator/">← Example simulator</a><a href="../timescales/">Timescales &amp; assumptions →</a></nav>
+</main>
+<footer>
+  <p class="footer-resources">For more details about AInomics, visit the <a href="https://youtube.com/playlist?list=PLbddSWgj8cf0&amp;si=EwoyZJx2vTsOFJoI" target="_blank" rel="noopener noreferrer">AInomics YouTube playlist</a>.</p>
+  <a class="wordmark" href="../"><span class="ai">AI</span>nomics</a><div class="copyright-block" aria-label="AInomics Lab copyright"><span>© 2026 Seung-Rae Kim (Hallym University). All rights reserved.</span><span>AInomics Lab</span></div><span>AInomics research · foundational simulator example</span>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="noscript">Enable JavaScript to explore this simulator.</p></noscript>
+<script src="../assets/model.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<!-- © 2026 Seung-Rae Kim (Hallym University). All rights reserved. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow"><meta name="theme-color" content="#f4f5f0">
+  <meta name="description" content="A small foundational AInomics simulator. Set social preferences and shocks and compare 40-quarter policy and state paths.">
+  <meta name="author" content="Seung-Rae Kim (Hallym University)">
+  <title>Example simulator | AInomics Lab</title>
+  <link rel="canonical" href="https://ainomicslab.com/simulator/">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="wordmark" href="../" aria-label="AInomics home"><span class="brand-name"><span class="ai">AI</span>nomics</span><span class="wordmark-divider"></span><span class="lab-word">The Economics of Choice in the Age of AI—Governing Superintelligence, Taxing AI Capital, and Sharing the Value of Data</span></a>
+  <nav aria-label="Main navigation"><a href="../">Research</a><a href="../papers/">Working Papers</a><a href="../simulator/" class="nav-active" aria-current="page">Example simulator</a><a href="../closed-loop/">Closed-loop model</a><a href="../timescales/">Timescales &amp; assumptions</a></nav>
+  <span class="private-badge"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c-4 4-4 10 0 14M10 3c4 4 4 10 0 14"/></svg>Public</span>
+</header>
+<main id="main">
+<section class="lab-section page-section">
+  <div id="simulator" class="simulator-intro" aria-labelledby="simulator-title">
+    <div class="eyebrow">ONE VERY SMALL FOUNDATIONAL EXAMPLE</div>
+    <h1 id="simulator-title" class="page-title">An introductory closed-loop simulator</h1>
+    <p><strong>The simulator below is one very small, foundational example within the much broader AInomics research framework.</strong> It illustrates how economic conditions, estimated social preferences, objective weights, and policy actions can interact. It does not represent the full research program or a complete AI governance model.</p>
+    <p class="simulator-scope">40 quarters · 3 economic states · 2 policy instruments · simulated preference observations</p>
+  </div>
+  <div class="disclosure"><span class="disclosure-icon">i</span><span><strong>Scope of this example</strong> · Fixed illustrative coefficients, Kalman filtering, and LQR policy responses. No live NLP, heterogeneous-agent ABM, AI tax calculation, data dividend allocation, or environmental block. Results are standardized indices, not estimates of the Korean economy or actual policy amounts.</span><button class="text-button" data-help="assumptions">About this example <span>↗</span></button></div>
+  <div class="workspace">
+    <aside class="controls-panel">
+      <div class="panel-heading"><div><span class="overline">YOUR SCENARIO</span><h2>Design your choices</h2></div><button id="reset" class="icon-button" aria-label="Reset all settings to defaults" title="Reset"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></svg></button></div>
+      <form id="scenario-form">
+        <fieldset class="weights-field"><legend><span class="section-number">01</span>Social preferences <button type="button" class="help-dot" data-help="weights" aria-label="Social preference help">?</button></legend><p class="field-description">Base priorities b in constitution θ · normalized to 100%</p>
+          <div id="weight-bar" class="weight-bar" aria-hidden="true"></div>
+          <label class="slider-label" for="weight0"><span><i class="color-dot inflation"></i>Price stability</span><output id="weight0-value">25%</output></label><input id="weight0" name="weight0" type="range" min="5" max="90" step="1" value="25">
+          <label class="slider-label" for="weight1"><span><i class="color-dot growth"></i>Output stability</span><output id="weight1-value">35%</output></label><input id="weight1" name="weight1" type="range" min="5" max="90" step="1" value="35">
+          <label class="slider-label" for="weight2"><span><i class="color-dot equity"></i>Distributional equity</span><output id="weight2-value">40%</output></label><input id="weight2" name="weight2" type="range" min="5" max="90" step="1" value="40">
+          <div class="presets" aria-label="Preference presets"><button type="button" data-weight-preset="45,30,25">Balanced</button><button type="button" data-weight-preset="65,20,15">Prices first</button><button type="button" data-weight-preset="15,20,65">Equity first</button></div>
+        </fieldset>
+        <fieldset><legend><span class="section-number">02</span>External shocks <button type="button" class="help-dot" data-help="shocks" aria-label="External shock help">?</button></legend><p class="field-description">Starts in Q5 · decays each subsequent quarter</p>
+          <label class="slider-label" for="oil"><span>Oil price change</span><output id="oil-value">+20%</output></label><input id="oil" type="range" min="-40" max="60" step="5" value="20">
+          <label class="slider-label" for="fx"><span>Exchange rate change <small>USD/KRW</small></span><output id="fx-value">+10%</output></label><input id="fx" type="range" min="-20" max="30" step="2" value="10">
+          <label class="slider-label" for="demand"><span>Foreign demand change</span><output id="demand-value">−5%</output></label><input id="demand" type="range" min="-20" max="20" step="1" value="-5">
+          <div class="presets" aria-label="Shock presets"><button type="button" data-shock-preset="20,0,0">Oil shock</button><button type="button" data-shock-preset="20,10,-5">Combined shock</button><button type="button" data-shock-preset="0,0,0">No shock</button></div>
+        </fieldset>
+        <details class="advanced"><summary>Estimation & constitution <span>+</span></summary><div class="advanced-content">
+          <label class="slider-label" for="persistence"><span>Shock persistence</span><output id="persistence-value">0.70</output></label><input id="persistence" type="range" min="0" max="0.95" step="0.05" value="0.7">
+          <label class="slider-label" for="gain"><span>Preference sensitivity γ</span><output id="gain-value">0.80</output></label><input id="gain" type="range" min="0" max="3" step="0.1" value="0.8">
+          <label class="slider-label" for="noise"><span>Observation noise SD</span><output id="noise-value">0.08</output></label><input id="noise" type="range" min="0" max="0.3" step="0.02" value="0.08">
+          <label class="slider-label" for="cost"><span>Policy cost multiplier</span><output id="cost-value">1.00</output></label><input id="cost" type="range" min="0.5" max="3" step="0.1" value="1">
+          <label class="select-label" for="revision">When to apply the constitutional rule</label><select id="revision"><option value="now">Apply from Q1 · then hold θ fixed</option><option value="later">Apply new θ at the Q17 review</option></select><p class="tiny-note">With a Q17 change, Q1–Q16 use the default constitution. AI does not revise the constitution automatically.</p>
+        </div></details>
+        <button class="primary-button" type="submit" aria-label="Run scenario"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6Z"/></svg><span>Run scenario</span><kbd aria-hidden="true">↵</kbd></button>
+        <div id="run-status" class="run-status" role="status" aria-live="polite"><span class="small-dot"></span>Current settings applied</div>
+      </form>
+    </aside>
+    <div class="results-panel">
+      <div class="results-heading"><div><span class="overline">COMPARE THE PATHS</span><h2>Same shocks, different choices</h2></div><button class="secondary-button" id="export"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m-4-4 4 4 4-4M4 13v4h12v-4"/></svg>Export CSV</button></div>
+      <div class="baseline-row"><span id="baseline-note">Baseline: prices 45%, output 30%, equity 25% · same shocks & noise</span><button id="pin-baseline" class="text-button">Pin current result as baseline <span>⊕</span></button><button id="unpin-baseline" class="text-button" hidden>Restore default baseline ↶</button></div>
+      <div class="kpi-grid" aria-live="polite">
+        <div class="kpi"><div class="kpi-label">Common loss improvement <button class="help-dot" data-help="loss" aria-label="Loss evaluation help">?</button></div><div class="kpi-value" id="loss-value">—</div><div class="kpi-detail" id="loss-detail">Against baseline · positive means improvement</div><div class="kpi-spark" id="loss-spark" aria-hidden="true"></div></div>
+        <div class="kpi"><div class="kpi-label">Peak state deviation <span class="unit">index</span></div><div class="kpi-value" id="peak-value">—</div><div class="kpi-detail" id="peak-detail">Maximum state vector magnitude</div></div>
+        <div class="kpi kpi-stability"><div class="kpi-label">Frozen-weight stability <button class="help-dot" data-help="stability" aria-label="Stability condition help">?</button></div><div class="kpi-value" id="rho-value">—</div><div class="kpi-detail" id="rho-detail">max ρ(A − BK) · below 1</div></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-top"><div><span class="overline">SYSTEM RESPONSE</span><h3>Economic & social state <span class="math">x<sub>t</sub></span></h3></div><div class="legend"><span><i class="line selected"></i>Your scenario</span><span><i class="line baseline"></i>Baseline</span></div></div>
+        <div class="tab-row" role="tablist" aria-label="Select a state variable"><button class="active" role="tab" aria-selected="true" data-state="0">Inflation gap <span>π</span></button><button role="tab" aria-selected="false" data-state="1">Output gap <span>g</span></button><button role="tab" aria-selected="false" data-state="2">Distribution gap <span>d</span></button></div>
+        <div class="chart-meta"><span id="state-chart-label">Inflation deviation from target · standardized index</span><span id="state-current" class="chart-readout">—</span></div>
+        <div class="chart-wrap" id="state-chart" aria-label="State path comparison chart"></div>
+        <p class="chart-caption" id="state-caption">The vertical line marks the selected quarter. Shocks enter in Q5 and first affect the state in Q6.</p>
+      </div>
+      <div class="lower-charts">
+        <div class="chart-card policy-card"><div class="chart-top"><div><span class="overline">POLICY RESPONSE</span><h3>Policy paths <span class="math">u<sub>t</sub></span></h3></div><button class="help-dot" data-help="policy" aria-label="Policy sign help">?</button></div><div class="tab-row compact" role="tablist" aria-label="Select a policy variable"><button role="tab" aria-selected="true" class="active" data-policy="0">Monetary policy</button><button role="tab" aria-selected="false" data-policy="1">Fiscal policy</button></div><div class="chart-meta"><span id="policy-label">+ tightening / − easing</span><span id="policy-current" class="chart-readout">—</span></div><div class="chart-wrap" id="policy-chart" aria-label="Policy path comparison chart"></div></div>
+        <div class="chart-card preference-card"><div class="chart-top"><div><span class="overline">HUMAN → AI</span><h3>Reading preferences</h3></div><button class="help-dot" data-help="estimation" aria-label="Preference estimation help">?</button></div><div class="tab-row compact" role="tablist" aria-label="Select a preference variable"><button role="tab" aria-selected="true" class="active" data-pref="0">Prices</button><button role="tab" aria-selected="false" data-pref="1">Output</button><button role="tab" aria-selected="false" data-pref="2">Equity</button></div><div class="estimate-legend"><span><i class="line selected"></i>Estimate ẑ</span><span><i class="line truth"></i>Latent z</span><span><i class="observation-dot"></i>Observed y</span></div><div class="chart-wrap" id="preference-chart" aria-label="Latent preferences, observations, and Kalman estimate chart"></div><p class="chart-caption">Band: estimate of z ±1σ · dots: annual observations used by the filter</p></div>
+      </div>
+      <div class="time-scrubber"><button id="play" class="icon-button play-button" aria-label="Play timeline"><svg viewBox="0 0 20 20"><path d="m7 4 9 6-9 6Z"/></svg></button><div class="scrubber-label"><span>Selected quarter</span><strong id="quarter-label">Q9 <small>Year 3</small></strong></div><input id="quarter" type="range" min="0" max="39" step="1" value="8" aria-label="Quarter to inspect"><span class="horizon-label">Q40</span></div>
+      <div class="results-insight" id="insight"><span class="insight-icon">↳</span><p>Loading scenario…</p></div>
+    </div>
+  </div>
+  <figure class="architecture-figure intro-figure" aria-label="Economy Flight Simulator">
+    <a class="architecture-image-link" href="../assets/images/economy-flight-simulator-policy.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size Economy Flight Simulator image in a new tab">
+      <img src="../assets/images/economy-flight-simulator-policy.jpg" width="1536" height="857" loading="lazy" decoding="async" alt="Economy Flight Simulator — Stochastic Optimal Control in a DSGE Model with Sector-Specific Political Preferences. A human pilot and an AI copilot steer an aircraft above a city, with cockpit displays for central bank monetary policy and government fiscal policy.">
+    </a>
+    <figcaption><span>Conceptual illustration · Economy Flight Simulator and stochastic optimal control</span><a href="../assets/images/economy-flight-simulator-policy.jpg" target="_blank" rel="noopener noreferrer" aria-label="View the full-size Economy Flight Simulator image in a new tab">View full-size image</a></figcaption>
+  </figure>
+</section>
+<nav class="pager" aria-label="Continue"><span></span><a href="../closed-loop/">Closed-loop model →</a></nav>
+</main>
+<footer>
+  <p class="footer-resources">For more details about AInomics, visit the <a href="https://youtube.com/playlist?list=PLbddSWgj8cf0&amp;si=EwoyZJx2vTsOFJoI" target="_blank" rel="noopener noreferrer">AInomics YouTube playlist</a>.</p>
+  <a class="wordmark" href="../"><span class="ai">AI</span>nomics</a><div class="copyright-block" aria-label="AInomics Lab copyright"><span>© 2026 Seung-Rae Kim (Hallym University). All rights reserved.</span><span>AInomics Lab</span></div><span>AInomics research · foundational simulator example</span>
+</footer>
+<dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-header"><span class="overline">MODEL NOTES</span><button id="close-help" class="icon-button" aria-label="Close help">×</button></div><h2 id="help-title"></h2><div id="help-content"></div><button id="close-help-bottom" class="secondary-button">Back to exploring</button></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="noscript">Enable JavaScript to explore this simulator.</p></noscript>
+<script src="../assets/model.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
