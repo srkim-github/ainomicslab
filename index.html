@@ -1420,12 +1420,20 @@ footer .footer-resources{flex-basis:100%;min-width:0;margin-bottom:14px;font-siz
 .site-header nav{flex-wrap:wrap;row-gap:6px}
 @media(max-width:760px){.research-grid{grid-template-columns:minmax(0,1fr)}.research-overview{padding:20px 0 24px}.research-topic{padding:18px}.research-topic h3{font-size:18px}.research-overview .section-header p,.research-lead,.simulator-intro p{font-size:15px}.simulator-intro h2{font-size:24px}.simulator-intro+.disclosure{flex-wrap:wrap;font-size:13px}.simulator-intro+.disclosure>span:last-of-type{flex:1;min-width:0}.simulator-intro+.disclosure .text-button{flex-basis:100%;margin-left:27px}.research-details summary{font-size:15px}}
 </style>
+<style>
+/* Show the main menu on small screens */
+@media(max-width:760px){
+.site-header nav{display:flex!important;flex-wrap:wrap;gap:2px 20px;margin-top:12px}
+.site-header nav a{padding:9px 0;font-size:15px}
+.site-header .nav-active:after{bottom:3px}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#simulator">Skip to example simulator</a>
 <header class="site-header">
   <a class="wordmark" href="#" aria-label="AInomics home"><span class="brand-name"><span class="ai">AI</span>nomics</span><span class="wordmark-divider"></span><span class="lab-word">The Economics of Choice in the Age of AI—Governing Superintelligence, Taxing AI Capital, and Sharing the Value of Data</span></a>
-  <nav aria-label="Main navigation"><a class="nav-active" href="#research">Research</a><a href="#simulator">Example simulator</a><a href="#loop">Closed-loop model</a><a href="#method">Timescales & assumptions</a></nav>
+  <nav aria-label="Main navigation"><a class="nav-active" href="#research">Research</a><a href="/papers/">Working Papers</a><a href="#simulator">Example simulator</a><a href="#loop">Closed-loop model</a><a href="#method">Timescales & assumptions</a></nav>
   <span class="private-badge"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c-4 4-4 10 0 14M10 3c4 4 4 10 0 14"/></svg>Public</span>
 </header>
 <main>
